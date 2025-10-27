@@ -1,0 +1,10 @@
+node_modules
+package-lock.json
+*.log
+test-results/
+output/
+.vscode
+.idea
+dist
+reports
+npm-debug.log*
