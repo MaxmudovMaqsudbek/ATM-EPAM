@@ -1,11 +1,9 @@
-const DashboardPage = require('../po/pages/dashboard.page');
-const dashboardPage = new DashboardPage();
-const DoctorsPage = require('../po/pages/doctors.page')
-const doctorsPage = new DoctorsPage();
+const {pages} = require('../po');
+
 describe('Get title of page', () => {
 
     beforeEach(async () => {
-        await dashboardPage.open();
+        await pages('dashboard').open();
     });
 
     it('Check the title of the page', async () => {
@@ -16,38 +14,38 @@ describe('Get title of page', () => {
 
     it('open the add-doctor modal', async ()=>{
 
-        await dashboardPage.sideMenu.item('doctors').click();
-        await doctorsPage.doctorListHeader.addNewDoctorBtn.click();
-        await expect(doctorsPage.addDoctorModal.rootEl).toBeDisplayed();
+        await pages('dashboard').sideMenu.item('doctors').click();
+        await pages('doctors').doctorListHeader.addNewDoctorBtn.click();
+        await expect(pages('doctors').addDoctorModal.rootEl).toBeDisplayed();
         //await $('button*=Cancel').click();
     })
 
     it('add a new doctor', async ()=>{
-        await dashboardPage.sideMenu.item('doctors').click();
-        await doctorsPage.doctorListHeader.addNewDoctorBtn.click();
-        await doctorsPage.addDoctorModal.rootEl.waitForDisplayed();
+        await pages('dashboard').sideMenu.item('doctors').click();
+        await pages('doctors').doctorListHeader.addNewDoctorBtn.click();
+        await pages('doctors').addDoctorModal.rootEl.waitForDisplayed();
 
-        await $('[name="Name"]').setValue('John Doe');
-        await $('[name="Mobile"]').setValue('1112345678');
-        await $('[name="Email"]').setValue('test@gmail.com');
-        await $('[name="Education"]').setValue('MBBS');
-        await $('[name="Designation"]').setValue('Test');
+        await pages('doctors').addDoctorModal.input('name').setValue('John Doe');
+        await pages('doctors').addDoctorModal.input('mobile').setValue('1112345678');
+        await pages('doctors').addDoctorModal.input('email').setValue('test@gmail.com');
+        await pages('doctors').addDoctorModal.input('education').setValue('MBBS');
+        await pages('doctors').addDoctorModal.input('designation').setValue('Test');
 
-        await $('.e-footer-content button.e-primary').click();
-        await expect(doctorsPage.addDoctorModal.rootEl).not.toBeDisplayed();
+        await pages('doctors').addDoctorModal.saveBtn.click();
+        await expect(pages('doctors').addDoctorModal.rootEl).not.toBeDisplayed();
 
-        await expect($('#Specialist_8').$('.name')).toHaveText('Dr. John Doe');
-        await expect($('#Specialist_8').$('.education')).toHaveText('Mbbs', {ignoreCase:true});
+        await expect(pages('doctors').specialistCard(8).name).toHaveText('Dr. John Doe');
+        await expect(pages('doctors').specialistCard(8).education).toHaveText('Mbbs', {ignoreCase:true});
 
     })
 
     it('Close the modal for adding a new doctor', async ()=>{
 
-        await dashboardPage.sideMenu.item('doctors').click();
-        await doctorsPage.doctorListHeader.addNewDoctorBtn.click();
-        await doctorsPage.addDoctorModal.rootEl.waitForDisplayed();
-        await $('button*=Cancel').click();
-        await expect(doctorsPage.addDoctorModal.rootEl).not.toBeDisplayed();
+        await pages('dashboard').sideMenu.item('doctors').click();
+        await pages('doctors').doctorListHeader.addNewDoctorBtn.click();
+        await pages('doctors').addDoctorModal.rootEl.waitForDisplayed();
+        await pages('doctors').addDoctorModal.closeBtn.click();
+        await expect(pages('doctors').addDoctorModal.rootEl).not.toBeDisplayed();
 
     })
 })
