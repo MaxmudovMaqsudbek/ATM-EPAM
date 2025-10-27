@@ -44,7 +44,7 @@ exports.config = {
     // from the same test should run tests.
     //
     maxInstances: 10,
-    baseUrl:'https://the-internet.herokuapp.com',
+    baseUrl:'https://ej2.syncfusion.com',
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
