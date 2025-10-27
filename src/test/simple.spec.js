@@ -23,8 +23,8 @@ describe('Get title of page', () => {
     })
 
     it('add a new doctor', async ()=>{
-        //await $('[routerlink="/doctors"]').click();
-        //await $('.specialization-types button.e-control').click();
+        await dashboardPage.sideMenu.item('doctors').click();
+        await doctorsPage.doctorListHeader.addNewDoctorBtn.click();
         await doctorsPage.addDoctorModal.rootEl.waitForDisplayed();
 
         await $('[name="Name"]').setValue('John Doe');
